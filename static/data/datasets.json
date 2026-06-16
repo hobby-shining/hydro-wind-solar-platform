@@ -1,0 +1,438 @@
+[
+  {
+    "id": "po1",
+    "name": "电站运行数据集",
+    "description": "覆盖水风光三类电站的实时SCADA运行数据。时间分辨率15分钟，跨度2023-2026年。西部山区(秭归)数据稀疏、中部丘陵(夷陵/宜都)中等、东部平原(当阳/枝江)富集，构成三区对照实验核心验证数据。构建优先级P0-1。",
+    "time_range": "2023-01 至 2026-12",
+    "resolution": "15分钟",
+    "formats": [
+      "csv",
+      "json",
+      "parquet",
+      "xlsx"
+    ],
+    "applicable_station_types": [
+      "水力发电",
+      "风力发电",
+      "光伏发电"
+    ],
+    "fields": [
+      {
+        "name": "timestamp",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "时间戳(YYYY-MM-DD HH:MM:SS, UTC+8)"
+      },
+      {
+        "name": "station_id",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "电站唯一编码"
+      },
+      {
+        "name": "station_name",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "电站名称"
+      },
+      {
+        "name": "active_power",
+        "type": "FLOAT",
+        "unit": "kW",
+        "desc": "有功功率"
+      },
+      {
+        "name": "reactive_power",
+        "type": "FLOAT",
+        "unit": "kVar",
+        "desc": "无功功率"
+      },
+      {
+        "name": "dc_current",
+        "type": "FLOAT",
+        "unit": "A",
+        "desc": "直流电流(光伏)"
+      },
+      {
+        "name": "dc_voltage",
+        "type": "FLOAT",
+        "unit": "V",
+        "desc": "直流电压(光伏)"
+      },
+      {
+        "name": "ac_current",
+        "type": "FLOAT",
+        "unit": "A",
+        "desc": "交流电流"
+      },
+      {
+        "name": "ac_voltage",
+        "type": "FLOAT",
+        "unit": "V",
+        "desc": "交流电压"
+      },
+      {
+        "name": "power_factor",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "功率因数"
+      },
+      {
+        "name": "ghi_measured",
+        "type": "FLOAT",
+        "unit": "W/m2",
+        "desc": "GHI实测值"
+      },
+      {
+        "name": "panel_temp",
+        "type": "FLOAT",
+        "unit": "C",
+        "desc": "组件背板温度(光伏)"
+      },
+      {
+        "name": "ambient_temp",
+        "type": "FLOAT",
+        "unit": "C",
+        "desc": "环境温度"
+      },
+      {
+        "name": "wind_speed",
+        "type": "FLOAT",
+        "unit": "m/s",
+        "desc": "风速"
+      },
+      {
+        "name": "wind_direction",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "风向"
+      },
+      {
+        "name": "humidity",
+        "type": "FLOAT",
+        "unit": "%",
+        "desc": "相对湿度"
+      },
+      {
+        "name": "river_flow",
+        "type": "FLOAT",
+        "unit": "m3/s",
+        "desc": "入库流量(水电)"
+      },
+      {
+        "name": "water_head",
+        "type": "FLOAT",
+        "unit": "m",
+        "desc": "水头(水电)"
+      },
+      {
+        "name": "power_quality",
+        "type": "INT",
+        "unit": "",
+        "desc": "功率质量:0正常1可疑2异常3缺失"
+      },
+      {
+        "name": "irrad_quality",
+        "type": "INT",
+        "unit": "",
+        "desc": "辐照度质量标记"
+      },
+      {
+        "name": "curtailed_flag",
+        "type": "INT",
+        "unit": "",
+        "desc": "限电标记"
+      },
+      {
+        "name": "fault_flag",
+        "type": "INT",
+        "unit": "",
+        "desc": "故障标记"
+      },
+      {
+        "name": "data_source",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "来源:SCADA/逆变器/人工"
+      }
+    ]
+  },
+  {
+    "id": "po2",
+    "name": "气象要素网格数据集",
+    "description": "覆盖宜昌全境(110.15E-112.04E,29.56N-31.67N)的NWP再分析网格气象数据，3kmx3km分辨率，1小时间隔。来源ECMWF ERA5+中国气象局地面站+FY-4A卫星。含地形遮蔽修正后辐照度。构建优先级P0-2。",
+    "time_range": "2023-01 至 2026-12",
+    "resolution": "1小时/3km网格",
+    "formats": [
+      "csv",
+      "json",
+      "parquet"
+    ],
+    "applicable_station_types": [
+      "水力发电",
+      "风力发电",
+      "光伏发电"
+    ],
+    "fields": [
+      {
+        "name": "timestamp",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "时间(YYYY-MM-DD HH:00:00)"
+      },
+      {
+        "name": "grid_id",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "网格编码"
+      },
+      {
+        "name": "grid_lat_center",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "网格中心纬度"
+      },
+      {
+        "name": "grid_lon_center",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "网格中心经度"
+      },
+      {
+        "name": "forecast_horizon",
+        "type": "INT",
+        "unit": "h",
+        "desc": "预报时效"
+      },
+      {
+        "name": "ghi_nwp",
+        "type": "FLOAT",
+        "unit": "W/m2",
+        "desc": "GHI预测值"
+      },
+      {
+        "name": "dni_nwp",
+        "type": "FLOAT",
+        "unit": "W/m2",
+        "desc": "DNI预测值"
+      },
+      {
+        "name": "dhi_nwp",
+        "type": "FLOAT",
+        "unit": "W/m2",
+        "desc": "DHI预测值"
+      },
+      {
+        "name": "temp_2m",
+        "type": "FLOAT",
+        "unit": "C",
+        "desc": "2米气温"
+      },
+      {
+        "name": "wind_u_10m",
+        "type": "FLOAT",
+        "unit": "m/s",
+        "desc": "10米U风分量"
+      },
+      {
+        "name": "wind_v_10m",
+        "type": "FLOAT",
+        "unit": "m/s",
+        "desc": "10米V风分量"
+      },
+      {
+        "name": "wind_speed_10m",
+        "type": "FLOAT",
+        "unit": "m/s",
+        "desc": "10米合成风速"
+      },
+      {
+        "name": "wind_dir_10m",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "10米风向"
+      },
+      {
+        "name": "humidity_2m",
+        "type": "FLOAT",
+        "unit": "%",
+        "desc": "2米相对湿度"
+      },
+      {
+        "name": "pressure_msl",
+        "type": "FLOAT",
+        "unit": "hPa",
+        "desc": "海平面气压"
+      },
+      {
+        "name": "cloud_cover_total",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "总云量(0-1)"
+      },
+      {
+        "name": "precipitation",
+        "type": "FLOAT",
+        "unit": "mm/h",
+        "desc": "降水量"
+      },
+      {
+        "name": "cloud_mask",
+        "type": "INT",
+        "unit": "",
+        "desc": "云掩码(FY-4A)"
+      },
+      {
+        "name": "nwp_qc_flag",
+        "type": "INT",
+        "unit": "",
+        "desc": "NWP质量控制标记"
+      },
+      {
+        "name": "spatial_consistency",
+        "type": "INT",
+        "unit": "",
+        "desc": "空间一致性标记"
+      }
+    ]
+  },
+  {
+    "id": "po3",
+    "name": "地形与地理信息数据集",
+    "description": "基于SRTM 30m DEM(填洼处理后)的地形数据。西部山区(秭归)海拔850-1200m/坡度25-40度，中部丘陵(夷陵/宜都)100-350m/缓坡，东部平原(当阳/枝江)40-80m/平坦。含5km缓冲区统计、山体阴影、太阳辐射修正及地形相似度矩阵。构建优先级P0-3。",
+    "time_range": "静态数据(2024版SRTM)",
+    "resolution": "30m/站点级",
+    "formats": [
+      "csv",
+      "json",
+      "xlsx"
+    ],
+    "applicable_station_types": [
+      "水力发电",
+      "风力发电",
+      "光伏发电"
+    ],
+    "fields": [
+      {
+        "name": "station_id",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "电站编码"
+      },
+      {
+        "name": "dem_elevation",
+        "type": "FLOAT",
+        "unit": "m",
+        "desc": "DEM提取海拔"
+      },
+      {
+        "name": "slope_degree",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "坡度"
+      },
+      {
+        "name": "aspect_degree",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "坡向"
+      },
+      {
+        "name": "terrain_ruggedness",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "地形粗糙度TRI"
+      },
+      {
+        "name": "topographic_position",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "地形位置"
+      },
+      {
+        "name": "sky_view_factor",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "天空可视因子"
+      },
+      {
+        "name": "hillshade_morning",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "上午山体阴影"
+      },
+      {
+        "name": "hillshade_afternoon",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "下午山体阴影"
+      },
+      {
+        "name": "buffer5km_dem_mean",
+        "type": "FLOAT",
+        "unit": "m",
+        "desc": "5km平均海拔"
+      },
+      {
+        "name": "buffer5km_dem_std",
+        "type": "FLOAT",
+        "unit": "m",
+        "desc": "5km海拔标准差"
+      },
+      {
+        "name": "buffer5km_slope_mean",
+        "type": "FLOAT",
+        "unit": "deg",
+        "desc": "5km平均坡度"
+      },
+      {
+        "name": "buffer5km_relief",
+        "type": "FLOAT",
+        "unit": "m",
+        "desc": "5km地形起伏度"
+      },
+      {
+        "name": "land_cover_type",
+        "type": "TEXT",
+        "unit": "",
+        "desc": "土地覆盖(GlobeLand30)"
+      },
+      {
+        "name": "urban_ratio_5km",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "5km建设用地比例"
+      },
+      {
+        "name": "forest_ratio_5km",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "5km林地比例"
+      },
+      {
+        "name": "albedo",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "地表反照率"
+      },
+      {
+        "name": "solar_correction_factor",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "辐照度地形修正系数"
+      },
+      {
+        "name": "annual_solar_potential",
+        "type": "FLOAT",
+        "unit": "kWh/m2/a",
+        "desc": "年太阳辐射潜能"
+      },
+      {
+        "name": "composite_similarity",
+        "type": "FLOAT",
+        "unit": "",
+        "desc": "地形相似度"
+      }
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水风光数据开放平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">水风光数据平台</span>
+                    <span class="logo-subtitle">宜昌·数据要素驱动预测</span>
+                </div>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="stationSearch" placeholder="搜索电站..." />
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
+        </aside>
+        <main class="main-content">
+            <div class="breadcrumb-bar">
+                <span class="breadcrumb-item">首页</span>
+                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-item active" id="breadcrumbCurrent">数据集下载</span>
+            </div>
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="datasets"><span class="tab-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span> 数据集下载</button>
+                <button class="tab-btn" data-tab="api"><span class="tab-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> 数据接口</button>
+                <button class="tab-btn" data-tab="apps"><span class="tab-icon-wrapper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span> 应用跳转</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-panel active" id="panel-datasets">
+                    <div class="panel-toolbar">
+                        <div class="toolbar-left"><span class="result-count" id="datasetCount">共 3 个数据集</span></div>
+                        <div class="toolbar-right">
+                            <select id="filterStationType" class="filter-select">
+                                <option value="">全部类型</option>
+                                <option value="hydro">水力发电</option>
+                                <option value="wind">风力发电</option>
+                                <option value="solar">光伏发电</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="dataset-list" id="datasetList"></div>
+                </div>
+                <div class="tab-panel" id="panel-api">
+                    <div class="api-guide-banner">
+                        <div class="guide-text"><strong>如何使用数据接口</strong><br>选中下方任意数据集接口 → 点击"预览"查看示例数据 → 点击"复制链接"获得接口地址，粘贴到你的代码中即可自动获取数据。</div>
+                    </div>
+                    <div id="apiDatasetCards"></div>
+                    <div class="api-debugger" id="apiDebugger" style="display:none">
+                        <h3 class="section-title">返回结果</h3>
+                        <div class="api-debugger-toolbar">
+                            <span class="api-method-label method-get" id="apiMethodLabel">GET</span>
+                            <span class="api-url-display" id="apiUrlDisplay"></span>
+                            <button class="btn btn-sm btn-outline" id="btnCopyUrl">复制链接</button>
+                            <button class="btn btn-sm btn-primary" id="btnRetryCall">重新请求</button>
+                        </div>
+                        <pre class="api-response" id="apiResponse"></pre>
+                    </div>
+                </div>
+                <div class="tab-panel" id="panel-apps">
+                    <div class="app-grid" id="appGrid"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/sidebar.js"></script>
+    <script src="/static/js/datasets.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/apps.js"></script>
+</body>
+</html>
